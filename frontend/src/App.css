@@ -1,0 +1,39 @@
+.App {
+  width: 400px;
+  margin: 50px auto;
+  font-family: Arial, sans-serif;
+}
+
+input {
+  padding: 8px;
+  width: 70%;
+  margin-right: 5px;
+}
+
+button {
+  padding: 8px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+  cursor: pointer;
+}
+li {
+  list-style: none;
+  margin: 8px 0;
+}
+
+li span {
+  margin: 0 10px;
+}
+
+button {
+  margin-left: 10px;
+}
