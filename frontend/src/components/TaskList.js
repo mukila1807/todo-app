@@ -1,50 +1,52 @@
 import axios from "axios";
 
 function TaskList({ tasks, fetchTasks }) {
-
-  // DELETE TASK
+  // Delete task
   const deleteTask = async (id) => {
-    await axios.delete(`http://localhost:5000/tasks/${id}`);
-    fetchTasks();
+    try {
+      await axios.delete(`http://localhost:5000/tasks/${id}`);
+      fetchTasks();
+    } catch (error) {
+      console.error("Delete failed", error);
+    }
   };
 
-  // TOGGLE COMPLETED
+  // Toggle completed checkbox
   const toggleTask = async (id, completed) => {
-    await axios.put(`http://localhost:5000/tasks/${id}`, {
-      completed: !completed
-    });
-    fetchTasks();
+    try {
+      await axios.put(`http://localhost:5000/tasks/${id}`, {
+        completed: !completed,
+      });
+      fetchTasks();
+    } catch (error) {
+      console.error("Update failed", error);
+    }
   };
 
   return (
     <ul>
-      {tasks
-        .filter(task => task.text && task.text.trim() !== "")
-        .map(task => (
-          <li key={task._id}>
-            <input
-              type="checkbox"
-              checked={task.completed}
-              onChange={() => toggleTask(task._id, task.completed)}
-            />
+      {tasks.length === 0 && <p>No tasks yet</p>}
 
-            <span
-              style={{
-                textDecoration: task.completed ? "line-through" : "none",
-                marginLeft: "8px"
-              }}
-            >
-              {task.text}
-            </span>
+      {tasks.map((task) => (
+        <li key={task._id}>
+          <input
+            type="checkbox"
+            checked={task.completed}
+            onChange={() => toggleTask(task._id, task.completed)}
+          />
 
-            <button
-              onClick={() => deleteTask(task._id)}
-              style={{ marginLeft: "10px" }}
-            >
-              Delete
-            </button>
-          </li>
-        ))}
+          <span className={task.completed ? "completed" : ""}>
+            {task.text}
+          </span>
+
+          <button
+            className="delete-btn"
+            onClick={() => deleteTask(task._id)}
+          >
+            Delete
+          </button>
+        </li>
+      ))}
     </ul>
   );
 }

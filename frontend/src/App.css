@@ -1,39 +1,103 @@
-.App {
-  width: 400px;
-  margin: 50px auto;
-  font-family: Arial, sans-serif;
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-input {
-  padding: 8px;
-  width: 70%;
-  margin-right: 5px;
+/* Page background */
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
 }
 
+/* Main container */
+.container {
+  background: white;
+  max-width: 500px;
+  margin: 60px auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #4a4a4a;
+}
+
+/* Input section */
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  font-size: 16px;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+/* Add button */
 button {
-  padding: 8px;
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
 }
 
+button:hover {
+  background: #5a67d8;
+}
+
+/* Task list */
 ul {
   list-style: none;
-  padding: 0;
+  margin-top: 20px;
 }
 
+/* Task item */
 li {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin: 5px 0;
-  cursor: pointer;
-}
-li {
-  list-style: none;
-  margin: 8px 0;
+  background: #f7f7ff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
 }
 
+/* Task text */
 li span {
-  margin: 0 10px;
+  flex: 1;
+  margin-left: 10px;
+  font-size: 16px;
 }
 
-button {
-  margin-left: 10px;
+/* Completed task */
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* Delete button */
+.delete-btn {
+  background: #ff5c5c;
+}
+
+.delete-btn:hover {
+  background: #e04848;
 }
